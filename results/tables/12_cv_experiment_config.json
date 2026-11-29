@@ -1,0 +1,138 @@
+{
+  "seed": 42,
+  "dataset_sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+  "original_test_excluded": true,
+  "outer_folds": 5,
+  "outer_shuffle": true,
+  "inner_validation_ratio": 0.1111111111111111,
+  "threshold_selection": "Maximum inner validation F1; first maximum in ascending threshold order",
+  "scaling": "Fit scaler on fitting subset only",
+  "sampling_strategy": 0.1,
+  "smote_k_neighbors": 5,
+  "model_parameters": {
+    "LR": {
+      "max_iter": 1000,
+      "random_state": 42
+    },
+    "RF": {
+      "n_estimators": 100,
+      "max_depth": 12,
+      "min_samples_leaf": 2,
+      "max_features": "sqrt",
+      "random_state": 42,
+      "n_jobs": -1
+    },
+    "XGB": {
+      "n_estimators": 100,
+      "max_depth": 4,
+      "learning_rate": 0.1,
+      "tree_method": "hist",
+      "reg_lambda": 1,
+      "objective": "binary:logistic",
+      "eval_metric": "logloss",
+      "subsample": 1,
+      "colsample_bytree": 1,
+      "random_state": 42,
+      "n_jobs": -1
+    },
+    "IF": {
+      "n_estimators": 100,
+      "max_samples": 256,
+      "contamination": "auto",
+      "random_state": 42,
+      "n_jobs": -1
+    }
+  },
+  "weighting": "LR/RF balanced; XGB fitting-subset negative/positive ratio; no weights combined with resampling",
+  "configurations": [
+    [
+      "Standard LR",
+      "LR",
+      "Standard"
+    ],
+    [
+      "Weighted LR",
+      "LR",
+      "Weighted"
+    ],
+    [
+      "RUS + LR",
+      "LR",
+      "RUS"
+    ],
+    [
+      "ROS + LR",
+      "LR",
+      "ROS"
+    ],
+    [
+      "SMOTE + LR",
+      "LR",
+      "SMOTE"
+    ],
+    [
+      "Standard RF",
+      "RF",
+      "Standard"
+    ],
+    [
+      "Weighted RF",
+      "RF",
+      "Weighted"
+    ],
+    [
+      "RUS + RF",
+      "RF",
+      "RUS"
+    ],
+    [
+      "ROS + RF",
+      "RF",
+      "ROS"
+    ],
+    [
+      "SMOTE + RF",
+      "RF",
+      "SMOTE"
+    ],
+    [
+      "Standard XGB",
+      "XGB",
+      "Standard"
+    ],
+    [
+      "Weighted XGB",
+      "XGB",
+      "Weighted"
+    ],
+    [
+      "RUS + XGB",
+      "XGB",
+      "RUS"
+    ],
+    [
+      "ROS + XGB",
+      "XGB",
+      "ROS"
+    ],
+    [
+      "SMOTE + XGB",
+      "XGB",
+      "SMOTE"
+    ],
+    [
+      "Isolation Forest",
+      "IF",
+      "Standard"
+    ]
+  ],
+  "isolation_forest_fit_labels": false,
+  "versions": {
+    "python": "3.11.17",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1",
+    "imbalanced-learn": "0.14.2",
+    "xgboost": "3.2.0"
+  }
+}

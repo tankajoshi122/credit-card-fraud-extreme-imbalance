@@ -1,0 +1,16 @@
+Fold,Subset,Total,Normal,Fraud
+1,Fit,181584,181281,303
+1,Inner validation,22698,22660,38
+1,Outer evaluation,51071,50986,85
+2,Fit,181584,181281,303
+2,Inner validation,22698,22660,38
+2,Outer evaluation,51071,50986,85
+3,Fit,181584,181282,302
+3,Inner validation,22698,22660,38
+3,Outer evaluation,51071,50985,86
+4,Fit,181584,181281,303
+4,Inner validation,22699,22661,38
+4,Outer evaluation,51070,50985,85
+5,Fit,181584,181281,303
+5,Inner validation,22699,22661,38
+5,Outer evaluation,51070,50985,85
