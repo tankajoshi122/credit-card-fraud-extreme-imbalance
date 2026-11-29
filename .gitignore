@@ -21,3 +21,6 @@ data/processed/*
 # Secrets / system files
 .env
 .DS_Store
+
+# Weights & Biases local logs
+wandb/
