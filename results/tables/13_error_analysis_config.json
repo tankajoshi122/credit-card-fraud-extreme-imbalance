@@ -1,0 +1,166 @@
+{
+  "seed": 42,
+  "dataset_sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+  "reference_commit": "379ecd1",
+  "split": [
+    0.8,
+    0.1,
+    0.1
+  ],
+  "thresholds": {
+    "Standard LR": 0.08850458037164738,
+    "Weighted LR": 0.9999905263031712,
+    "RUS + LR": 0.9999991284371097,
+    "ROS + LR": 0.9046120232168806,
+    "SMOTE + LR": 0.9003039289039816,
+    "Standard RF": 0.4896214578836004,
+    "Weighted RF": 0.6144825782999406,
+    "RUS + RF": 0.6915146146163945,
+    "ROS + RF": 0.43968545974906253,
+    "SMOTE + RF": 0.5641856228237834,
+    "Standard XGB": 0.4195542633533478,
+    "Weighted XGB": 0.919985294342041,
+    "RUS + XGB": 0.91949063539505,
+    "ROS + XGB": 0.8699079751968384,
+    "SMOTE + XGB": 0.710016667842865,
+    "Isolation Forest": 0.6217053325615188
+  },
+  "sampling_strategy": 0.1,
+  "configurations": [
+    [
+      "Standard LR",
+      "LR",
+      "Standard"
+    ],
+    [
+      "Weighted LR",
+      "LR",
+      "Weighted"
+    ],
+    [
+      "RUS + LR",
+      "LR",
+      "RUS"
+    ],
+    [
+      "ROS + LR",
+      "LR",
+      "ROS"
+    ],
+    [
+      "SMOTE + LR",
+      "LR",
+      "SMOTE"
+    ],
+    [
+      "Standard RF",
+      "RF",
+      "Standard"
+    ],
+    [
+      "Weighted RF",
+      "RF",
+      "Weighted"
+    ],
+    [
+      "RUS + RF",
+      "RF",
+      "RUS"
+    ],
+    [
+      "ROS + RF",
+      "RF",
+      "ROS"
+    ],
+    [
+      "SMOTE + RF",
+      "RF",
+      "SMOTE"
+    ],
+    [
+      "Standard XGB",
+      "XGB",
+      "Standard"
+    ],
+    [
+      "Weighted XGB",
+      "XGB",
+      "Weighted"
+    ],
+    [
+      "RUS + XGB",
+      "XGB",
+      "RUS"
+    ],
+    [
+      "ROS + XGB",
+      "XGB",
+      "ROS"
+    ],
+    [
+      "SMOTE + XGB",
+      "XGB",
+      "SMOTE"
+    ],
+    [
+      "Isolation Forest",
+      "IF",
+      "Standard"
+    ]
+  ],
+  "model_parameters": {
+    "LR": {
+      "max_iter": 1000,
+      "random_state": 42
+    },
+    "RF": {
+      "n_estimators": 100,
+      "max_depth": 12,
+      "min_samples_leaf": 2,
+      "max_features": "sqrt",
+      "random_state": 42,
+      "n_jobs": -1
+    },
+    "XGB": {
+      "n_estimators": 100,
+      "max_depth": 4,
+      "learning_rate": 0.1,
+      "tree_method": "hist",
+      "reg_lambda": 1,
+      "objective": "binary:logistic",
+      "eval_metric": "logloss",
+      "subsample": 1,
+      "colsample_bytree": 1,
+      "random_state": 42,
+      "n_jobs": -1
+    },
+    "IF": {
+      "n_estimators": 100,
+      "max_samples": 256,
+      "contamination": "auto",
+      "random_state": 42,
+      "n_jobs": -1
+    }
+  },
+  "importance_models": [
+    "Weighted LR",
+    "ROS + RF",
+    "Standard XGB"
+  ],
+  "importance_split": "original validation",
+  "importance_metric": "average_precision",
+  "importance_repeats": 3,
+  "error_analysis_split": "original test; retrospective; no tuning",
+  "versions": {
+    "python": "3.11.17",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1",
+    "imbalanced-learn": "0.14.2",
+    "xgboost": "3.2.0"
+  },
+  "prediction_n_jobs_override": {
+    "RUS + RF": 1
+  },
+  "reproducibility_note": "RUS + RF uses single-thread prediction to avoid floating-point differences at the original saved threshold. Training parameters and thresholds remain unchanged."
+}

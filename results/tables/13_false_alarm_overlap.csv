@@ -1,0 +1,17 @@
+,Standard LR,Weighted LR,RUS + LR,ROS + LR,SMOTE + LR,Standard RF,Weighted RF,RUS + RF,ROS + RF,SMOTE + RF,Standard XGB,Weighted XGB,RUS + XGB,ROS + XGB,SMOTE + XGB,Isolation Forest
+Standard LR,9,5,5,9,9,1,3,9,2,3,2,6,8,1,4,5
+Weighted LR,5,8,6,6,6,1,3,6,3,4,1,7,6,1,4,6
+RUS + LR,5,6,6,5,5,1,3,5,2,3,1,5,5,1,3,6
+ROS + LR,9,6,5,12,11,1,3,9,2,3,2,7,9,1,4,6
+SMOTE + LR,9,6,5,11,11,1,3,9,2,3,2,7,9,1,4,5
+Standard RF,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+Weighted RF,3,3,3,3,3,1,3,3,2,3,1,3,3,1,3,3
+RUS + RF,9,6,5,9,9,1,3,11,3,4,2,7,9,1,5,5
+ROS + RF,2,3,2,2,2,1,2,3,3,3,1,3,2,1,3,2
+SMOTE + RF,3,4,3,3,3,1,3,4,3,5,1,5,3,1,4,3
+Standard XGB,2,1,1,2,2,1,1,2,1,1,2,1,2,1,2,1
+Weighted XGB,6,7,5,7,7,1,3,7,3,5,1,10,8,1,5,5
+RUS + XGB,8,6,5,9,9,1,3,9,2,3,2,8,11,1,5,5
+ROS + XGB,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+SMOTE + XGB,4,4,3,4,4,1,3,5,3,4,2,5,5,1,12,3
+Isolation Forest,5,6,6,6,5,1,3,5,2,3,1,5,5,1,3,87
