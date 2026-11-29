@@ -1,0 +1,2 @@
+Model,Normal,Fraud,Total,Fraud/Normal,Sampling seconds,Fit seconds,Trees
+Isolation Forest,226602,378,226980,0.0016681229644928111,0,0.31191020800906699,100

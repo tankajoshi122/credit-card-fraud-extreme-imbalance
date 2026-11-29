@@ -1,0 +1,2 @@
+Model,Alert budget,Fraud detected,False alarms,Precision@50,Recall@50,Scores tied at cutoff
+Isolation Forest,50,11,39,0.22,0.23404255319148937,1

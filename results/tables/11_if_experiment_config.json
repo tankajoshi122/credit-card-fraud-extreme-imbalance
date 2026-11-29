@@ -1,0 +1,43 @@
+{
+  "seed": 42,
+  "dataset_sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+  "split": [
+    0.8,
+    0.1,
+    0.1
+  ],
+  "remove_exact_duplicates": true,
+  "scaling": "StandardScaler fitted on original training data only",
+  "training_label_usage": "No labels passed to model.fit; stratified split uses labels",
+  "score_direction": "Negative score_samples; larger is more anomalous",
+  "sampling_strategy": null,
+  "smote_k_neighbors": null,
+  "samplers": {
+    "Isolation Forest": null
+  },
+  "threshold_selection": "Maximum validation F1; first maximum in ascending threshold order",
+  "alert_budget": 50,
+  "alert_tie_break": "Stable descending score sort, original test row order",
+  "model_parameters": {
+    "Isolation Forest": {
+      "bootstrap": false,
+      "contamination": "auto",
+      "max_features": 1.0,
+      "max_samples": 256,
+      "n_estimators": 100,
+      "n_jobs": -1,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false
+    }
+  },
+  "selected_thresholds": {
+    "Isolation Forest": 0.6217053325615188
+  },
+  "versions": {
+    "python": "3.11.17",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1"
+  }
+}
