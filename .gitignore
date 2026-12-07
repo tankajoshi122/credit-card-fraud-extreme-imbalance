@@ -24,3 +24,26 @@ data/processed/*
 
 # Weights & Biases local logs
 wandb/
+
+# Local agent and cloud configuration
+.agents/
+.claude/
+.codex/
+.aws/
+
+# Credentials and temporary files
+.env.*
+.netrc
+.streamlit/secrets.toml
+*.pem
+*.key
+*.tmp
+*.swp
+*~
+
+# Alternate EDA copy retained locally outside the submission workflow
+/notebooks/01_data_understanding_eda (1).ipynb
+
+# Local secondary demo and working-directory figure
+/app.py
+/notebooks/duplicate_removal.png
