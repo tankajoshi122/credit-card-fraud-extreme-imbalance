@@ -63,7 +63,7 @@ def show_plot(fig):
 
 
 def source(*names):
-    st.caption("Source: " + "; ".join(names) + " · recorded research artifacts")
+    st.caption("Saved results: " + "; ".join(names))
 
 
 def sha256_file(path):
@@ -129,14 +129,14 @@ def check_demo(demo, recorded):
 
 
 def overview(cv, test, recon):
-    st.header("Research overview")
-    st.write("**Research question:** How do classification algorithms, imbalance treatments and validation-based decision thresholds affect fraud detection when fraudulent transactions are extremely rare?")
+    st.header("Overview")
+    st.write("This study compares fraud detection models, class-imbalance treatments and decision thresholds on a dataset where fraud is rare.")
     a, b, c, d = st.columns(4)
     a.metric("Model configurations", len(cv))
     b.metric("CV model-fold evaluations", len(cv) * 5)
     checks = recon[["Confusion counts match", "Test metrics match", "Validation metrics match", "Top50 count match"]]
     passed = int(checks.astype(str).apply(lambda s: s.str.lower().eq("true")).to_numpy().sum())
-    c.metric("Recorded reconstruction checks", f"{passed}/{checks.size}")
+    c.metric("Verification checks", f"{passed}/{checks.size}")
     d.metric("Original transactions", "284,807")
     st.subheader("Selected model: Random Oversampling + Random Forest")
     row, tr = model_row(cv), model_row(test)
@@ -144,18 +144,18 @@ def overview(cv, test, recon):
     for col, label, value in zip(cols, ["Mean CV F1", "Mean CV AP", "Original test F1", "Original test AP"],
                                  [row["F1 mean"], row["AP mean"], tr["F1"], tr["AP"]]):
         col.metric(label, f"{value:.2%}")
-    st.caption("Historical experimental results, not newly computed test or CV results. ROS + RF ranked first in observed mean CV F1 and AP, not necessarily on every split.")
-    st.markdown("""**Main findings**
-- The effect of imbalance treatment depends on the algorithm; resampling is not universally helpful.
-- ROS improved Random Forest F1 in all five folds, but the observed advantage over competing tree models is small.
-- Eight of 47 original test frauds were missed by every configuration at its fixed threshold.
-- Performance on one historical dataset does not establish real-world generalization.
+    st.caption("Saved results. ROS + RF had the highest mean F1 and AP across the five development folds.")
+    st.markdown("""**Key findings**
+- Resampling does not improve every model.
+- Random oversampling improved Random Forest F1 in all five folds. Differences between the leading tree models were small.
+- All 16 configurations missed the same eight test frauds.
+- Results are limited to this historical dataset.
 """)
     source("12_cv_summary.csv", "12_cv_treatment_effects.csv", "09_rf_test_comparison.csv", "13_fraud_coverage.csv", "13_reconstruction_check.csv")
 
 
 def methodology():
-    st.header("Data & methodology")
+    st.header("Data and methodology")
     st.write("The public ULB/Worldline dataset contains two days of labeled transactions from 2013. Inputs are Time, Amount and 28 anonymized PCA features; Class is the target and is not a model input.")
     st.markdown("[Dataset access — ULB Credit Card Fraud Detection](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud)")
     c1, c2 = st.columns([1, 1])
@@ -196,8 +196,8 @@ def methodology():
 
 
 def experiments(cv):
-    st.header("Experiments & results")
-    st.write("Compare the same 16 configurations under a shared evaluation protocol. F1 balances precision and recall; AP summarizes ranking performance for rare positives. PR-AUC and AP are reported separately.")
+    st.header("Model comparison")
+    st.write("Compare 16 configurations on the same data splits. F1 balances precision and recall; average precision (AP) measures score ranking. AP and trapezoidal PR-AUC are reported separately.")
     metric = st.radio("Cross-validation metric", ["F1", "AP", "Precision", "Recall"], horizontal=True)
     ordered = cv.sort_values(f"{metric} mean", ascending=True)
     fig, ax = plt.subplots(figsize=(9, 6.4))
@@ -208,7 +208,7 @@ def experiments(cv):
     ax.set_xlim(0, max(100, float(100*(ordered[f"{metric} mean"]+ordered[f"{metric} std"]).max())+3))
     ax.grid(axis="x", alpha=.2)
     show_plot(fig)
-    st.caption("Five outer evaluation folds. Error bars describe fold variability, not confidence intervals or statistical significance. The selected ROS + RF is highlighted.")
+    st.caption("Five evaluation folds; error bars show one standard deviation. ROS + RF is highlighted. These are not confidence intervals.")
     with st.expander("Complete CV summary and all 80 fold results"):
         show_table(cv)
         show_table(read_table("12_cv_fold_results.csv"))
@@ -241,7 +241,7 @@ def experiments(cv):
         st.write("Rank test transactions by score and inspect only the top 50. This is a different operating rule from the fixed classification threshold.")
     source("12_cv_summary.csv", "12_cv_fold_results.csv", "12_cv_treatment_effects.csv", f"{prefix}_{split.lower()}_comparison.csv", f"{prefix}_alert_budget.csv")
     st.subheader("Original research figures")
-    st.write("Explore the 19 saved figures by experiment. These are the original artifacts, not newly fitted results.")
+    st.write("Browse the original 19 saved research figures by experiment.")
     group = st.selectbox("Figure collection", list(GALLERY), index=2)
     file = st.selectbox("Figure", GALLERY[group])
     path = FIGURES / file
@@ -256,7 +256,7 @@ def experiments(cv):
 
 
 def interpretation(test, recon):
-    st.header("Error analysis & interpretation")
+    st.header("Error analysis")
     tr = model_row(test)
     st.subheader("Selected model: original test confusion matrix")
     matrix = np.array([[tr["TN"], tr["FP"]], [tr["FN"], tr["TP"]]], dtype=int)
@@ -314,9 +314,12 @@ def interpretation(test, recon):
 
 
 def live_demo(recorded):
-    st.header("Interactive demonstration")
-    st.info("Educational demonstration only. Scores are not calibrated fraud probabilities. Do not use this model for real financial decisions.")
-    st.write("This section reconstructs only ROS + RF from the original dataset and saved configuration. All other dashboard results are read from historical files.")
+    st.header("Live prediction")
+    st.caption("Educational demonstration only. Model scores are not calibrated fraud probabilities; not for real financial decisions.")
+    st.write("The selected ROS + RF model is reconstructed from the original dataset and saved settings.")
+    if not DATA.is_file():
+        st.info("Live prediction requires the original creditcard.csv dataset in data/raw/. The saved results remain available in the other sections.")
+        return
     try:
         config_text = (TABLES / "09_rf_experiment_config.json").read_text()
         fingerprint = read_config("11_if_experiment_config.json")["dataset_sha256"]
@@ -384,9 +387,11 @@ def live_demo(recorded):
 
 def main():
     st.set_page_config(page_title="Credit Card Fraud Detection | Research Dashboard", layout="wide")
-    st.title("Credit Card Fraud Detection Under Extreme Class Imbalance")
-    st.caption("COSC 50303 · Data Mining · Fall 2026 · Research dashboard and local demonstration")
-    st.caption("[GitHub research artifacts](https://github.com/tankajoshi122/credit-card-fraud-extreme-imbalance) · [Weights & Biases workspace](https://forge.coreweave.com/wandb/tankajoshi122-tcu/credit-card-fraud-extreme-imbalance)")
+    st.title("Credit Card Fraud Detection")
+    st.write("Classification and anomaly detection under extreme class imbalance")
+    st.caption("Tanka Raj Joshi | Texas Christian University | COSC 50303 Data Mining")
+    st.sidebar.title("Research dashboard")
+    st.sidebar.caption("Fall 2026")
     try:
         cv = read_table("12_cv_summary.csv")
         test = read_table("09_rf_test_comparison.csv")
@@ -396,7 +401,10 @@ def main():
         st.error(f"Cannot load saved research artifacts: {exc}")
         return
     # Select one section at a time so archived figures and the model are loaded only when needed.
-    section = st.radio("Research sections", ["Overview", "Data & Methodology", "Experiments & Results", "Error Analysis", "Live Prediction"], horizontal=True, label_visibility="collapsed")
+    section = st.sidebar.radio("Sections", ["Overview", "Data & Methodology", "Experiments & Results", "Error Analysis", "Live Prediction"])
+    st.sidebar.divider()
+    st.sidebar.markdown("**Research resources**")
+    st.sidebar.markdown("[GitHub repository](https://github.com/tankajoshi122/credit-card-fraud-extreme-imbalance)\n\n[Weights & Biases](https://forge.coreweave.com/wandb/tankajoshi122-tcu/credit-card-fraud-extreme-imbalance)")
     st.divider()
     try:
         if section == "Overview":
@@ -412,7 +420,7 @@ def main():
     except (OSError, ValueError, KeyError) as exc:
         st.error(f"Could not display this research section: {exc}")
     st.divider()
-    st.caption("Supplementary research evidence · Original saved results are not overwritten. Not a production fraud detection system.")
+    st.caption("Course research project. Saved experimental results are read-only. Not a production fraud detection system.")
 
 
 if __name__ == "__main__":
